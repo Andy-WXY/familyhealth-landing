@@ -1,1 +1,1198 @@
-404: Not Found
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FamilyHealth AI — Your Family's Health, All in One Place</title>
+  <meta name="description" content="One app to manage your entire family's health. AI-powered symptom assessment, medical report analysis, and personalized health memory for every family member.">
+  <meta property="og:title" content="FamilyHealth AI — Your Family's Health, All in One Place">
+  <meta property="og:description" content="One app to manage your entire family's health. AI-powered symptom assessment, medical report analysis, and personalized health memory for every family member.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a2e;
+      background: #FEFCF9;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ========== TYPOGRAPHY ========== */
+    .serif { font-family: 'Instrument Serif', Georgia, serif; }
+    h1, h2, h3 { line-height: 1.2; }
+
+    /* ========== LAYOUT ========== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(254, 252, 249, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 1px 16px rgba(0,0,0,0.06); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #4A90D9, #67B8A4);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+    .nav-cta {
+      background: #1a1a2e;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta:hover { background: #2d2d4a; transform: translateY(-1px); }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 140px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(74, 144, 217, 0.06) 0%, rgba(103, 184, 164, 0.04) 40%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 50px;
+      padding: 6px 16px 6px 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #67B8A4;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin-bottom: 24px;
+      color: #1a1a2e;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #4A90D9, #67B8A4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      color: #666;
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* ========== WAITLIST FORM ========== */
+    .waitlist-form {
+      display: flex;
+      gap: 10px;
+      max-width: 460px;
+      margin: 0 auto 16px;
+    }
+    .waitlist-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 1.5px solid #ddd;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: white;
+    }
+    .waitlist-form input:focus {
+      border-color: #4A90D9;
+      box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.1);
+    }
+    .waitlist-form input::placeholder { color: #aaa; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4A90D9, #3A7BC8);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(74, 144, 217, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(74, 144, 217, 0.35);
+    }
+    .form-note {
+      font-size: 0.82rem;
+      color: #999;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 16px 24px;
+      background: #f0faf6;
+      border: 1px solid #c6ece0;
+      border-radius: 16px;
+      color: #2a7a5a;
+      font-weight: 500;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* ========== HERO VISUAL ========== */
+    .hero-visual {
+      margin-top: 64px;
+      position: relative;
+    }
+    .phone-mockup {
+      max-width: 720px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 60px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .mockup-header {
+      background: #FAFAFA;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .mockup-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mockup-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      position: relative;
+    }
+    .mockup-avatar.mom { background: #FDE8EE; }
+    .mockup-avatar.dad { background: #E3F0FF; }
+    .mockup-avatar.kid { background: #FFF3E0; }
+    .avatar-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid #67B8A4;
+      border-top-color: transparent;
+    }
+    .mockup-name { font-weight: 600; font-size: 0.95rem; }
+    .mockup-rel { font-size: 0.8rem; color: #888; }
+    .mockup-profiles {
+      display: flex;
+      gap: 6px;
+    }
+    .mockup-profiles .mini-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border: 2px solid white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .mockup-body {
+      padding: 28px;
+      min-height: 260px;
+    }
+    .chat-msg {
+      max-width: 80%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      animation: fadeUp 0.6s ease-out both;
+    }
+    .chat-msg.user {
+      background: linear-gradient(135deg, #4A90D9, #3A7BC8);
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 6px;
+    }
+    .chat-msg.ai {
+      background: #F5F5F5;
+      color: #333;
+      border-bottom-left-radius: 6px;
+    }
+    .chat-msg:nth-child(1) { animation-delay: 0.2s; }
+    .chat-msg:nth-child(2) { animation-delay: 0.8s; }
+    .chat-msg:nth-child(3) { animation-delay: 1.4s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4A90D9;
+      margin-bottom: 6px;
+    }
+
+    /* ========== SOCIAL PROOF ========== */
+    .social-proof {
+      padding: 48px 0;
+      text-align: center;
+    }
+    .proof-text {
+      font-size: 0.92rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+    .proof-avatars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .proof-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #FEFCF9;
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .proof-avatar:first-child { margin-left: 0; }
+    .proof-avatar.bg1 { background: #FDE8EE; }
+    .proof-avatar.bg2 { background: #E3F0FF; }
+    .proof-avatar.bg3 { background: #FFF3E0; }
+    .proof-avatar.bg4 { background: #E8F5E9; }
+    .proof-avatar.bg5 { background: #F3E5F5; }
+    .proof-count {
+      margin-left: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    /* ========== PROBLEM SECTION ========== */
+    .problem {
+      padding: 80px 0;
+    }
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4A90D9;
+      margin-bottom: 16px;
+    }
+    .problem h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+    .problem-sub {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 560px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+    .pain-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .pain-card {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.25s;
+    }
+    .pain-card:hover {
+      border-color: rgba(74, 144, 217, 0.2);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    .pain-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+    .pain-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .pain-card p {
+      font-size: 0.9rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ========== FEATURES ========== */
+    .features {
+      padding: 80px 0;
+    }
+    .features .section-label { text-align: center; }
+    .features h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 20px;
+      padding: 36px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-1, #4A90D9), var(--accent-2, #67B8A4));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card:hover {
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+    .feature-card.large {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .feature-icon.blue { background: #E8F1FB; }
+    .feature-icon.green { background: #E8F6F1; }
+    .feature-icon.purple { background: #F0E8FB; }
+    .feature-icon.orange { background: #FFF3E6; }
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.7;
+    }
+    .feature-demo {
+      background: #FAFAFA;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .demo-profiles {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .demo-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .demo-profile-row .emoji { font-size: 1.4rem; }
+    .demo-profile-info { flex: 1; }
+    .demo-profile-info .name { font-weight: 600; font-size: 0.9rem; }
+    .demo-profile-info .detail { font-size: 0.78rem; color: #888; }
+    .completeness-bar {
+      width: 48px;
+      height: 6px;
+      background: #eee;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .completeness-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #67B8A4, #4A90D9);
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    .how-it-works {
+      padding: 80px 0;
+      background: linear-gradient(180deg, #FEFCF9, #F7F4EF);
+    }
+    .how-it-works .section-label { text-align: center; }
+    .how-it-works h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: calc(16.67% + 20px);
+      right: calc(16.67% + 20px);
+      height: 2px;
+      background: linear-gradient(90deg, #4A90D9, #67B8A4);
+      opacity: 0.2;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #4A90D9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #4A90D9;
+      font-size: 1.1rem;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 16px; }
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ========== TRUST / SAFETY ========== */
+    .trust {
+      padding: 80px 0;
+    }
+    .trust .section-label { text-align: center; }
+    .trust h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .trust-item {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .trust-icon { font-size: 2rem; margin-bottom: 14px; }
+    .trust-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .trust-item p { font-size: 0.85rem; color: #777; line-height: 1.5; }
+
+    /* ========== FAQ ========== */
+    .faq {
+      padding: 80px 0;
+      background: linear-gradient(180deg, #FEFCF9, #F7F4EF);
+    }
+    .faq .section-label { text-align: center; }
+    .faq h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .faq-list {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .faq-item:first-child {
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #1a1a2e;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+    .faq-q:hover { color: #4A90D9; }
+    .faq-arrow {
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-left: 16px;
+      color: #999;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+    .faq-a p {
+      font-size: 0.92rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ========== FINAL CTA ========== */
+    .final-cta {
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(103, 184, 164, 0.06) 0%, rgba(74, 144, 217, 0.04) 40%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta h2 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .final-cta p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      text-align: center;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: #888;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #4A90D9; }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .hero { padding: 120px 0 60px; }
+      .waitlist-form {
+        flex-direction: column;
+        max-width: 100%;
+      }
+      .waitlist-form input, .btn-primary {
+        width: 100%;
+        text-align: center;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-card.large {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .steps::before { display: none; }
+      .mockup-header { padding: 16px 20px; }
+      .mockup-body { padding: 20px; }
+      .chat-msg { max-width: 90%; }
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .pain-points {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== ANIMATIONS ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        FamilyHealth AI
+      </a>
+      <button class="nav-cta" onclick="scrollToWaitlist()">Join Waitlist</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Coming Soon — Join the Early Access List
+      </div>
+      <h1>
+        Stop Googling Symptoms<br>
+        <span class="accent">at 2 in the Morning</span>
+      </h1>
+      <p class="hero-sub">
+        One app to manage your whole family's health. Get AI-powered symptom guidance
+        that knows each family member's history, medications, and allergies.
+      </p>
+
+      <div id="waitlist-top">
+        <form class="waitlist-form" id="waitlist-form-top" onsubmit="handleWaitlist(event, 'top')">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address">
+          <button type="submit" class="btn-primary">Join Waitlist</button>
+        </form>
+        <p class="form-note">Early members get free access at launch. No spam, ever.</p>
+        <div class="form-success" id="success-top">
+          You're on the list! We'll notify you when FamilyHealth AI launches.
+        </div>
+      </div>
+
+      <!-- Platform badges -->
+      <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 24px; opacity: 0.5;">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #888;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#888"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+          iOS
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #888;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#888"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31A5.983 5.983 0 0 0 6 7h12c0-2.12-1.1-3.98-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+          Android
+        </div>
+      </div>
+
+      <!-- App Preview Mockup -->
+      <div class="hero-visual reveal">
+        <div class="phone-mockup">
+          <div class="mockup-header">
+            <div class="mockup-profile">
+              <div class="mockup-avatar mom">
+                <span>&#x1F469;</span>
+                <div class="avatar-ring"></div>
+              </div>
+              <div>
+                <div class="mockup-name">Sarah</div>
+                <div class="mockup-rel">My Profile</div>
+              </div>
+            </div>
+            <div class="mockup-profiles">
+              <div class="mini-avatar" style="background: #E3F0FF">&#x1F468;</div>
+              <div class="mini-avatar" style="background: #FFF3E0">&#x1F466;</div>
+              <div class="mini-avatar" style="background: #FDE8EE">&#x1F475;</div>
+            </div>
+          </div>
+          <div class="mockup-body">
+            <div class="chat-msg user">
+              My son has had a cough for 3 days and a low fever since last night. Should I be worried?
+            </div>
+            <div class="chat-msg ai">
+              <div class="ai-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                FamilyHealth AI
+              </div>
+              Based on Ethan's profile — 6 years old, no known allergies — a 3-day cough with low-grade fever is commonly viral. Let me ask a few questions to better assess this. Has he had any difficulty breathing or wheezing?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof reveal">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+        <div class="proof-avatars">
+          <div class="proof-avatar bg1">&#x1F469;</div>
+          <div class="proof-avatar bg2">&#x1F468;</div>
+          <div class="proof-avatar bg3">&#x1F475;</div>
+          <div class="proof-avatar bg4">&#x1F467;</div>
+          <div class="proof-avatar bg5">&#x1F474;</div>
+        </div>
+        <span class="proof-count">Join 2,000+ families on the waitlist</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="section-label reveal">The Problem</div>
+      <h2 class="reveal">Managing family health shouldn't feel this chaotic</h2>
+      <p class="problem-sub reveal">
+        You're the one your family turns to for health questions. But keeping
+        track of everyone's medications, allergies, and symptoms across scattered
+        notes and memory? That's exhausting.
+      </p>
+      <div class="pain-points">
+        <div class="pain-card reveal">
+          <div class="pain-icon">&#x1F4CB;</div>
+          <h3>Scattered Records</h3>
+          <p>Mom's medications in one app, kid's vaccination records on paper, Dad's lab results in email. Nothing connects.</p>
+        </div>
+        <div class="pain-card reveal">
+          <div class="pain-icon">&#x1F570;&#xFE0F;</div>
+          <h3>3 AM Worries</h3>
+          <p>Your child has a fever at midnight. Is it urgent? You're searching online, getting conflicting answers, and panicking.</p>
+        </div>
+        <div class="pain-card reveal">
+          <div class="pain-icon">&#x1F9E0;</div>
+          <h3>Mental Overload</h3>
+          <p>"Did the doctor say no ibuprofen for Dad?" You're the family health manager, carrying everything in your head.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-label reveal">The Solution</div>
+      <h2 class="reveal">One calm, intelligent hub for your family's health</h2>
+
+      <div class="feature-grid">
+        <!-- Family Profiles -->
+        <div class="feature-card large reveal" style="--accent-1: #67B8A4; --accent-2: #4A90D9;">
+          <div>
+            <div class="feature-icon green">&#x1F46A;</div>
+            <h3>Family Health Profiles</h3>
+            <p>
+              Create a profile for each family member — yourself, parents, spouse, kids.
+              Each with their own medical history, medications, allergies, and conditions.
+              Completely private and separate.
+            </p>
+          </div>
+          <div class="feature-demo">
+            <div class="demo-profiles">
+              <div class="demo-profile-row">
+                <span class="emoji">&#x1F469;</span>
+                <div class="demo-profile-info">
+                  <div class="name">Sarah Chen</div>
+                  <div class="detail">Me &middot; Penicillin allergy</div>
+                </div>
+                <div class="completeness-bar"><div class="completeness-fill" style="width: 100%"></div></div>
+              </div>
+              <div class="demo-profile-row">
+                <span class="emoji">&#x1F474;</span>
+                <div class="demo-profile-info">
+                  <div class="name">Robert Chen</div>
+                  <div class="detail">Father &middot; Metformin, Lisinopril</div>
+                </div>
+                <div class="completeness-bar"><div class="completeness-fill" style="width: 85%"></div></div>
+              </div>
+              <div class="demo-profile-row">
+                <span class="emoji">&#x1F466;</span>
+                <div class="demo-profile-info">
+                  <div class="name">Ethan Chen</div>
+                  <div class="detail">Son &middot; 6 years old</div>
+                </div>
+                <div class="completeness-bar"><div class="completeness-fill" style="width: 70%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Diagnosis -->
+        <div class="feature-card reveal" style="--accent-1: #4A90D9; --accent-2: #67B8A4;">
+          <div class="feature-icon blue">&#x1FA7A;</div>
+          <h3>Smart Symptom Assessment</h3>
+          <p>
+            Describe symptoms and get a guided assessment. The AI asks targeted questions,
+            considers medical history, checks drug interactions, and helps you
+            understand when to seek care.
+          </p>
+        </div>
+
+        <!-- Memory -->
+        <div class="feature-card reveal" style="--accent-1: #9B6FD9; --accent-2: #4A90D9;">
+          <div class="feature-icon purple">&#x1F9E0;</div>
+          <h3>Health Memory That Grows</h3>
+          <p>
+            Every conversation builds a richer picture. The AI remembers past symptoms,
+            lab results, and health events — so you never have to repeat yourself.
+          </p>
+        </div>
+
+        <!-- Report Analysis -->
+        <div class="feature-card reveal" style="--accent-1: #D99B4A; --accent-2: #D96B4A;">
+          <div class="feature-icon orange">&#x1F4C4;</div>
+          <h3>Medical Report Analysis</h3>
+          <p>
+            Upload lab results, imaging reports, or discharge summaries. Get clear explanations
+            of what's normal, what's not, and what to discuss with your doctor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-label reveal">How It Works</div>
+      <h2 class="reveal">Up and running in minutes</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <div class="step-icon">&#x1F464;</div>
+          <h3>Create Profiles</h3>
+          <p>Add family members with their basic health info, medications, and allergies.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <div class="step-icon">&#x1F4AC;</div>
+          <h3>Ask Anything</h3>
+          <p>Describe symptoms, ask health questions, or upload medical reports for any family member.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <div class="step-icon">&#x1F31F;</div>
+          <h3>Get Personalized Guidance</h3>
+          <p>Receive tailored assessments that consider each person's full medical context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="container">
+      <div class="section-label reveal">Built with Trust</div>
+      <h2 class="reveal">Your family's data, fully protected</h2>
+      <div class="trust-grid">
+        <div class="trust-item reveal">
+          <div class="trust-icon">&#x1F512;</div>
+          <h3>End-to-End Encryption</h3>
+          <p>All health data encrypted at rest. Your family's information stays private.</p>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon">&#x1F6E1;&#xFE0F;</div>
+          <h3>Profile Isolation</h3>
+          <p>Each family member's data is strictly separated. No cross-profile leaks, ever.</p>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon">&#x2695;&#xFE0F;</div>
+          <h3>Medical Guardrails</h3>
+          <p>Built-in safety checks, emergency detection, and clear disclaimers. AI assists — never replaces your doctor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-label reveal">Questions</div>
+      <h2 class="reveal">Frequently Asked Questions</h2>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            When will FamilyHealth AI launch?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>We're targeting a launch in 2026. Waitlist members will get early access before the public release and will be able to help shape the product.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is this a replacement for my doctor?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>No. FamilyHealth AI is a health guidance tool, not a medical device. It helps you understand symptoms, triage urgency, and prepare for doctor visits — but always recommends professional care when needed.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How is my family's data protected?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>All data is encrypted at rest. Each family member's health information is strictly isolated — the system never mixes one person's data with another's. Your data is never sold or shared with third parties.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How much will it cost?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Pricing details will be shared closer to launch. Waitlist members will receive special early adopter pricing as a thank you for their support.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What platforms will it be available on?
+            <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>FamilyHealth AI will launch as a mobile app for both iOS and Android, built as a native experience designed for on-the-go health management.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="waitlist">
+    <div class="container">
+      <h2 class="reveal">Be the first to try<br><span class="accent serif" style="background: linear-gradient(135deg, #4A90D9, #67B8A4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-style: italic;">FamilyHealth AI</span></h2>
+      <p class="reveal">Join the waitlist for early access and special founding member pricing.</p>
+      <div id="waitlist-bottom" class="reveal">
+        <form class="waitlist-form" id="waitlist-form-bottom" onsubmit="handleWaitlist(event, 'bottom')">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address">
+          <button type="submit" class="btn-primary">Join Waitlist</button>
+        </form>
+        <p class="form-note">Early members get free access at launch. No spam, ever.</p>
+        <div class="form-success" id="success-bottom">
+          You're on the list! We'll notify you when FamilyHealth AI launches.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <div class="logo-icon" style="width:28px;height:28px;border-radius:8px;font-size:14px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        FamilyHealth AI
+      </div>
+      <div class="footer-links">
+        <a href="mailto:hello@familyhealth.ai">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 FamilyHealth AI. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll to waitlist
+    function scrollToWaitlist() {
+      document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // FAQ toggle
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    // Waitlist form handler
+    function handleWaitlist(e, position) {
+      e.preventDefault();
+      const form = e.target;
+      const email = form.querySelector('input[type="email"]').value;
+
+      // Store email (in production, send to backend/API)
+      console.log('Waitlist signup:', email);
+
+      // Show success, hide form
+      form.style.display = 'none';
+      form.nextElementSibling.style.display = 'none'; // form-note
+      document.getElementById(`success-${position}`).style.display = 'block';
+
+      // Sync both forms
+      const otherPosition = position === 'top' ? 'bottom' : 'top';
+      const otherForm = document.getElementById(`waitlist-form-${otherPosition}`);
+      if (otherForm) {
+        otherForm.style.display = 'none';
+        otherForm.nextElementSibling.style.display = 'none';
+        document.getElementById(`success-${otherPosition}`).style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
